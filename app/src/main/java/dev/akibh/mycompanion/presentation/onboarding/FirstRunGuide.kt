@@ -215,7 +215,7 @@ private fun Hero(symbol: DotSymbol?) {
     ) {
         DotPattern(Modifier.fillMaxSize())
         if (symbol == null) {
-            DotText("My\nCompanion", fontSize = 34.sp)
+            DotText("Buddy", fontSize = 34.sp)
         } else {
             DotIcon(symbol, Modifier.size(88.dp))
         }
