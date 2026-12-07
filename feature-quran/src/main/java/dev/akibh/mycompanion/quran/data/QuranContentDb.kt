@@ -127,7 +127,7 @@ abstract class QuranContentDb : RoomDatabase() {
 
     companion object {
         /** Bump with tools/quran/build_quran_db.py whenever the content changes. */
-        const val VERSION = 2
+        const val VERSION = 3
         const val ASSET = "quran/quran.db"
 
         fun create(context: Context): QuranContentDb =
