@@ -309,7 +309,7 @@ About 1,500 unit, Robolectric and Compose UI tests run in CI on every push.
 - [x] Offline Banglish → Bangla for voice mode
 - [x] Quran reader, Madani and Indo-Pak ([Plan 21](Docs/21-quran-plan.md))
 - [x] Book library: PDF, EPUB and CBZ ([Plan 22](Docs/22-library-plan.md))
-- [x] Signed releases on GitHub ([1.1.0](Docs/releases/1.1.0.md))
+- [x] Signed releases on GitHub ([1.1.1](Docs/releases/1.1.1.md))
 - [ ] **Plan 19** hardening: performance and the rest of section 5
 - [ ] **Plan 18** baseline profile
 
