@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 SOURCES = HERE / "sources"
 OUT = ROOT / "feature-quran/src/main/assets/quran"
 SCHEMA = ROOT / "feature-quran/schemas/dev.akibh.mycompanion.quran.data.QuranContentDb"
-VERSION = 2  # QuranContentDb.VERSION: raise both whenever the content changes, so phones re-copy it
+VERSION = 3  # QuranContentDb.VERSION: raise both whenever the content changes, so phones re-copy it
 MADANI, INDOPAK = 0, 1
 AYAH, HEADER, BISMILLAH = 0, 1, 2
 AYAH_COUNTS = None  # filled from Tanzil metadata
@@ -144,17 +144,20 @@ def load_pages(order, folder="pages", pages=604, field="code_v2"):
     """Every page of a quran.com layout: verses with metadata, and each word's text and line."""
     verses = {}
     lines = {}
+    seen = set()
     for page in range(1, pages + 1):
         data = json.loads((SOURCES / f"qurancom/{folder}/{page:03d}.json").read_text(encoding="utf-8"))
         for verse in data["verses"]:
             surah, ayah = map(int, verse["verse_key"].split(":"))
             # An ayah that runs over a page break is listed on both pages; it belongs to the page
-            # it starts on, and each page takes only its own words.
+            # it starts on. Each word goes to its own page_number: the API can list an ayah only on
+            # the page before the one its words are on (84:25 sits on page 590 but is listed on 589).
             verses.setdefault((surah, ayah), verse)
             for word in verse["words"]:
-                if word["page_number"] != page:
+                if (surah, ayah, word["position"]) in seen:
                     continue
-                key = (page, word["line_number"])
+                seen.add((surah, ayah, word["position"]))
+                key = (word["page_number"], word["line_number"])
                 lines.setdefault(key, []).append(((surah, ayah), word["position"], word[field]))
     if list(verses) != order:
         fail(f"quran.com {folder} pages hold {len(verses)} ayahs, not the 6236 in order")
@@ -223,6 +226,10 @@ def page_lines(script, lines, order, pages):
             ids = [index[w[0]] for w in words]
             rows.append([script, page, line, AYAH, " ".join(w[2] for w in words), page <= 2,
                          words[0][0][0], min(ids), max(ids)])
+    placed = {ref for ref, _ in used}
+    missing = [ref for ref in order if ref not in placed]
+    if missing:
+        fail(f"script {script}: {len(missing)} ayahs on no page line, e.g. {missing[:3]}")
     # Gap lines are surah headers and bismillahs. Walk the mushaf as one stream of pages x 15 lines.
     stream = {}
     for r in rows:
