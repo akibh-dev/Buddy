@@ -84,12 +84,19 @@ The people you call most, one tap from a **WhatsApp voice or video call**.
 <tr>
 <td align="center"><img src="Docs/screenshots/reminders.png" width="260" alt="Reminders list"></td>
 <td align="center"><img src="Docs/screenshots/reminder-new.png" width="260" alt="New reminder sheet"></td>
+<td>
+
+**Reminders that actually ring**, even after a reboot.
+
+- Now, in 5/15/30 minutes or an hour, or at a picked date and time
+- Repeat every day, on chosen days, every month or every few hours
+- Custom sounds
+- **Snooze / done / call** buttons on the notification
+- Pause any reminder
+
+</td>
 </tr>
 </table>
-
-Now, in 5/15/30 minutes or an hour, or at a picked date and time. Repeat **every day, on chosen days, every
-month or every few hours**. Custom sounds, **snooze / done / call** buttons on the notification, pause any
-reminder, and they all come back after a reboot.
 
 ## 🎵 Player
 
